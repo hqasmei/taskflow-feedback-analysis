@@ -112,23 +112,33 @@ export default function Chat() {
                   }`}
                 >
                   {message.role === "user" ? (
-                    <p className="whitespace-pre-wrap text-sm">{message.content}</p>
+                    <p className="whitespace-pre-wrap text-sm">
+                      {message.content}
+                    </p>
                   ) : (
                     <div className="text-sm leading-6">
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         components={{
                           h1: ({ children }) => (
-                            <h1 className="mb-2 text-base font-semibold">{children}</h1>
+                            <h1 className="mb-2 text-base font-semibold">
+                              {children}
+                            </h1>
                           ),
                           h2: ({ children }) => (
-                            <h2 className="mb-2 text-base font-semibold">{children}</h2>
+                            <h2 className="mb-2 text-base font-semibold">
+                              {children}
+                            </h2>
                           ),
                           h3: ({ children }) => (
-                            <h3 className="mb-2 text-sm font-semibold">{children}</h3>
+                            <h3 className="mb-2 text-sm font-semibold">
+                              {children}
+                            </h3>
                           ),
                           p: ({ children }) => (
-                            <p className="mb-2 whitespace-pre-wrap last:mb-0">{children}</p>
+                            <p className="mb-2 whitespace-pre-wrap last:mb-0">
+                              {children}
+                            </p>
                           ),
                           ul: ({ children }) => (
                             <ul className="mb-2 list-disc space-y-1 pl-5 last:mb-0">
@@ -141,7 +151,9 @@ export default function Chat() {
                             </ol>
                           ),
                           li: ({ children }) => <li>{children}</li>,
-                          hr: () => <hr className="my-3 border-zinc-300 dark:border-zinc-700" />,
+                          hr: () => (
+                            <hr className="my-3 border-zinc-300 dark:border-zinc-700" />
+                          ),
                           code: ({ children }) => (
                             <code className="rounded bg-zinc-200 px-1 py-0.5 text-xs dark:bg-zinc-700">
                               {children}
